@@ -1,0 +1,64 @@
+{
+  # Copy this file to: <your mod folder>/data/config/llmdata.json
+
+  # Which model answers: "rasa" (a local Rasa NLU server, no language model),
+  # "qwen" (your own locally run Qwen server) or "gemini" (Google's API).
+  "provider": "rasa",
+
+  # ---- Qwen (used when provider is "qwen") ----
+  # The model and its context size are picked when the Qwen server is started, not here.
+  # The prompt is built in ChatML, the format Qwen models use.
+  "qwen": {
+    # The Qwen server running on this PC.
+    "url": "http://localhost:5001",
+    # Only if the Qwen server was started with --password.
+    "password": "",
+    # false = answer straight away. true = reason first: sometimes smarter, but several times slower.
+    "think": false,
+    "maxOutputTokens": 512,
+    # Lower = more consistent commands.
+    "temperature": 0.2,
+    "timeoutSeconds": 120
+  },
+
+  # ---- Rasa (used when provider is "rasa") ----
+  # Reads the text with intent classification and entity extraction instead of an LLM. Every field is optional.
+  "rasa": {
+    # Where nlp/rasa/start-server.bat listens.
+    "url": "http://127.0.0.1:5005",
+    # Only if the server was started with --auth-token.
+    "token": "",
+    # Messages Rasa is less sure about than this count as not a request.
+    "minConfidence": 0.5,
+    "timeoutSeconds": 30
+  },
+
+  # ---- Gemini (used when provider is "gemini") ----
+  # Get a key at https://aistudio.google.com/apikey
+  # Never share the mod zip with a real key inside it.
+  # Keys starting with PASTE_ count as "no key", so the mod reports the missing key instead of calling Google.
+  "apiKey": "PASTE_YOUR_KEY_HERE",
+
+  # Check Google's docs for the current model names, they change over time.
+  "model": "gemini-3.1-flash-lite",
+
+  # Gemini only. Thinking models spend part of this budget on reasoning, so don't set it too low.
+  "maxOutputTokens": 1024,
+
+  # Optional, Gemini only: "temperature" and "timeoutSeconds" (default 60).
+  # Gemini settings may also sit in a "gemini": { ... } object; a value there wins over the top level.
+  # The system prompt is in data/config/systemPrompt.txt. A "systemPrompt" here wins over it.
+
+  # ---- The panel on the campaign screen ----
+  # The key that opens and closes it (an LWJGL key name: F8, F9, INSERT, GRAVE, ...). Optional, default F8.
+  "panelKey": "F8",
+
+  # Where it starts: its top left corner in pixels from the screen's top left, as "x, y" or [x, y].
+  "panelPosition": "20, 120",
+
+  # Its size with the editor open, width and height in pixels, as "width, height" or [width, height].
+  "panelSize": "720, 435",
+
+  # true = fleets wait for Spawn/Discard in the panel; false = they spawn straight away. Optional, default true.
+  "confirmBeforeSpawn": true
+}
